@@ -1,0 +1,18 @@
+<h1>Список завдань</h1>
+
+<input [(ngModel)]="newTask" placeholder="Нове завдання">
+<button (click)="addTask()">Додати</button>
+
+<br><br>
+
+<button (click)="filter='all'">Всі</button>
+<button (click)="filter='active'">Активні</button>
+<button (click)="filter='done'">Виконані</button>
+
+<ul>
+  <li *ngFor="let task of filteredTasks; let i = index">
+    <input type="checkbox" [(ngModel)]="task.done">
+    {{ task.name }}
+    <button (click)="deleteTask(i)">❌</button>
+  </li>
+</ul>
